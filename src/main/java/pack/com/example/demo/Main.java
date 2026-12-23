@@ -25,9 +25,9 @@ import java.util.*;
 public class Main extends Application {
     //Объявление переменных для корректной работы
     //#region Запись информации для подключения
-    static String url = "jdbc:postgresql://localhost:5432/TrafficsPoliceDataBase";
-    static String name = "postgres";
-    static String pass = "REDACTED_PASSWORD";
+    static String url = System.getenv("DB_URL");
+    static String name = System.getenv("DB_USER");
+    static String pass = System.getenv("DB_PASSWORD");
     //#endregion
 
     //#region Создание переменных для работы со столбцами вкладки просмотра информации о пользователе
@@ -638,10 +638,6 @@ public class Main extends Application {
             // Явно загружаем драйвер PostgreSQL
             Class.forName("org.postgresql.Driver");
 
-            // Выводим информацию о параметрах подключения
-            System.out.println("URL: " + url);
-            System.out.println("User: " + name);
-            System.out.println("Password: " + pass);
 
             // Подключаемся к базе данных
             connection = DriverManager.getConnection(url, name, pass);
